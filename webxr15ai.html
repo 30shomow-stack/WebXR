@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Project 1.5 - Jenga Challenge</title>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.2/dist/aframe-physics-system.min.js"></script>
+
+    <script>
+      AFRAME.registerComponent('hold-physics', {
+        init: function () {
+          this.isGrabbed = false;
+
+          // Check both hands every frame to see if this entity is currently grabbed
+          this.leftHand = document.querySelector('#leftHand');
+          this.rightHand = document.querySelector('#rightHand');
+
+          // Configure sleep thresholds once the Cannon.js physics body is initialized
+          this.el.addEventListener('body-loaded', () => {
+            const body = this.el.body;
+            body.allowSleep = true;
+            body.sleepSpeedLimit = 0.15; // Freeze when moving slower than 0.15 m/s
+            body.sleepTimeLimit = 0.5;   // Freeze after 0.5 seconds of low movement
+          });
+        },
+
+        tick: function () {
+          if (!this.el.body) return;
+
+          const leftGrab = this.leftHand?.components['hand-tracking-grab-controls']?.grabbedEl;
+          const rightGrab = this.rightHand?.components['hand-tracking-grab-controls']?.grabbedEl;
+          const currentlyGrabbed = (leftGrab === this.el || rightGrab === this.el);
+
+          // Transition: Just Grabbed
+          if (currentlyGrabbed && !this.isGrabbed) {
+            this.isGrabbed = true;
+            this.el.body.wakeUp();
+            // CANNON.Body.KINEMATIC = 2 -> Physics system copies FROM object3D TO body
+            this.el.body.type = CANNON.Body.KINEMATIC;
+            this.el.body.velocity.set(0, 0, 0);
+            this.el.body.angularVelocity.set(0, 0, 0);
+          }
+
+          // Transition: Just Released
+          if (!currentlyGrabbed && this.isGrabbed) {
+            this.isGrabbed = false;
+
+            // Sync final hand transform into CANNON body
+            this.el.body.position.copy(this.el.object3D.position);
+            this.el.body.quaternion.copy(this.el.object3D.quaternion);
+            this.el.body.velocity.set(0, 0, 0);
+            this.el.body.angularVelocity.set(0, 0, 0);
+
+            // CANNON.Body.DYNAMIC = 1 -> Gravity takes over and recalculates inertia
+            this.el.body.type = CANNON.Body.DYNAMIC;
+            this.el.body.updateMassProperties();
+            this.el.body.wakeUp();
+          }
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Tuned friction (0.35) lets Jenga blocks slide out smoothly without toppling the stack -->
+    <a-scene
+      webxr="optionalFeatures: hand-tracking;"
+      physics="gravity: -9.8; friction: 0.35; restitution: 0.0; iterations: 20; allowSleep: true; debug: false;"
+    >
+      <!-- Environment & Lighting -->
+      <a-sky color="#14213d"></a-sky>
+      <a-plane position="0 0 -2" rotation="-90 0 0" width="8" height="8" color="#2b2d42" static-body></a-plane>
+
+      <!-- Supply Table (Left/Center-Left) -->
+      <a-box position="-0.35 0.72 -0.5" width="0.55" height="0.05" depth="0.55" color="#8d99ae" static-body></a-box>
+
+      <!-- Target Build Pedestal (Right/Center-Right: top surface is at Y = 0.745) -->
+      <a-box position="0.30 0.72 -0.5" width="0.45" height="0.05" depth="0.45" color="#fca311" static-body></a-box>
+      <a-text value="JENGA TOWER" position="0.30 0.95 -0.7" align="center" width="1.2" color="#fca311"></a-text>
+
+      <!-- Left & Right Hands -->
+      <a-entity
+        id="leftHand"
+        hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #edf2f4;"
+        hand-tracking-grab-controls="hand: left;"
+      ></a-entity>
+      <a-entity
+        id="rightHand"
+        hand-tracking-controls="hand: right; model
