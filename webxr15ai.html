@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Project 1.5 - Jenga Challenge</title>
+    <title>Project 1.5 - Steady-Hand Tower & Jenga Builder</title>
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.2/dist/aframe-physics-system.min.js"></script>
 
@@ -58,31 +58,118 @@
           }
         }
       });
+
+      // Stretch Goal: Pinch/touch the reset button to reload the scene
+      AFRAME.registerComponent('reset-button', {
+        init: function () {
+          this.el.addEventListener('obbcollisionstarted', () => {
+            window.location.reload();
+          });
+          this.el.addEventListener('click', () => {
+            window.location.reload();
+          });
+        }
+      });
     </script>
   </head>
   <body>
-    <!-- Tuned friction (0.35) lets Jenga blocks slide out smoothly without toppling the stack -->
+    <!-- Balanced friction (0.45) supports both tower stacking and sliding Jenga blocks -->
     <a-scene
       webxr="optionalFeatures: hand-tracking;"
-      physics="gravity: -9.8; friction: 0.35; restitution: 0.0; iterations: 20; allowSleep: true; debug: false;"
+      physics="gravity: -9.8; friction: 0.45; restitution: 0.0; iterations: 20; allowSleep: true; debug: false;"
     >
       <!-- Environment & Lighting -->
       <a-sky color="#14213d"></a-sky>
       <a-plane position="0 0 -2" rotation="-90 0 0" width="8" height="8" color="#2b2d42" static-body></a-plane>
 
-      <!-- Supply Table (Left/Center-Left) -->
+      <!-- Supply Table (Left/Center-Left: top surface at Y = 0.745) -->
       <a-box position="-0.35 0.72 -0.5" width="0.55" height="0.05" depth="0.55" color="#8d99ae" static-body></a-box>
+      <a-text value="SUPPLY TABLE" position="-0.35 0.85 -0.75" align="center" width="1.1" color="#edf2f4"></a-text>
 
-      <!-- Target Build Pedestal (Right/Center-Right: top surface is at Y = 0.745) -->
+      <!-- Stretch Goal: Reset Button on Front-Left Corner of Supply Table -->
+      <a-box
+        position="-0.54 0.765 -0.28"
+        width="0.08"
+        height="0.04"
+        depth="0.08"
+        color="#d90429"
+        obb-collider
+        reset-button
+      ></a-box>
+      <a-text value="RESET" position="-0.54 0.81 -0.28" align="center" width="0.7" color="#ffffff"></a-text>
+
+      <!-- Target Build Pedestal (Right/Center-Right: top surface at Y = 0.745) -->
       <a-box position="0.30 0.72 -0.5" width="0.45" height="0.05" depth="0.45" color="#fca311" static-body></a-box>
-      <a-text value="JENGA TOWER" position="0.30 0.95 -0.7" align="center" width="1.2" color="#fca311"></a-text>
+      <a-text value="BUILD / JENGA ZONE" position="0.30 0.96 -0.7" align="center" width="1.2" color="#fca311"></a-text>
 
       <!-- Left & Right Hands -->
       <a-entity
         id="leftHand"
         hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #edf2f4;"
         hand-tracking-grab-controls="hand: left;"
+        obb-collider
       ></a-entity>
       <a-entity
         id="rightHand"
-        hand-tracking-controls="hand: right; model
+        hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #edf2f4;"
+        hand-tracking-grab-controls="hand: right;"
+        obb-collider
+      ></a-entity>
+
+      <!-- ==================== SUPPLY TABLE: FRONT ROW (3 BLOCKS) ==================== -->
+      <a-box
+        position="-0.50 0.79 -0.38"
+        width="0.12" height="0.08" depth="0.12"
+        color="#e63946"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.5; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+      <a-box
+        position="-0.35 0.79 -0.38"
+        width="0.12" height="0.08" depth="0.12"
+        color="#457b9d"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.5; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+      <a-box
+        position="-0.20 0.78 -0.38"
+        width="0.14" height="0.06" depth="0.08"
+        color="#2a9d8f"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.2; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+      <!-- ==================== SUPPLY TABLE: BACK ROW (3 BLOCKS) ==================== -->
+      <a-box
+        position="-0.50 0.79 -0.58"
+        width="0.11" height="0.08" depth="0.11"
+        color="#f4a261"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.4; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+      <a-box
+        position="-0.35 0.79 -0.58"
+        width="0.11" height="0.08" depth="0.11"
+        color="#a8dadc"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.4; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+      <a-box
+        position="-0.20 0.78 -0.58"
+        width="0.14" height="0.06" depth="0.08"
+        color="#e9c46a"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.2; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+      <!-- ==================== JENGA TOWER: LAYER 1 (Y = 0.766) ==================== -->
+      <a-box
+        position="0.30 0.766 -0.562"
+        width="0.18" height="0.04" depth="0.06"
+        color="#e63946"
+        obb-collider grabbable hold-physics
+        dynamic-body="mass: 1.2; linearDamping: 0.3
