@@ -333,11 +333,20 @@
   <a-text value="1 PT" position="0 0.45 0" align="center" width="1.8" color="#ffffff"></a-text>
 
 
-<!-- TARGET 3: Elevated Mini Bin on Pedestal (3 pts - Smaller & Raised) -->
+<!-- TARGET 2: Wide Floor Bin (Far Left - 1 pt) -->
 
-  <!-- Pedestal Stand -->
+  <a-box position="0 0.02 0" width="0.65" height="0.04" depth="0.65" color="#2b2d42" static-body
+         score-sensor="mode: box; points: 1; width: 0.62; height: 0.35; depth: 0.62"></a-box>
+  <a-box position="-0.315 0.175 0" width="0.02" height="0.35" depth="0.65" color="#3a86ff" static-body></a-box>
+  <a-box position="0.315 0.175 0" width="0.02" height="0.35" depth="0.65" color="#3a86ff" static-body></a-box>
+  <a-box position="0 0.175 -0.315" width="0.65" height="0.35" depth="0.02" color="#2563eb" static-body></a-box>
+  <a-box position="0 0.175 0.315" width="0.65" height="0.35" depth="0.02" color="#2563eb" static-body></a-box>
+  <a-text value="1 PT" position="0 0.45 0" align="center" width="1.8" color="#ffffff"></a-text>
+
+
+<!-- TARGET 3: Elevated Mini Bin on Pedestal (Far Right - 3 pts) -->
+
   <a-cylinder position="0 0.3 0" radius="0.06" height="0.6" color="#495057" static-body></a-cylinder>
-  <!-- Mini Bin at y=0.6 -->
   
     <a-box position="0 0.02 0" width="0.32" height="0.04" depth="0.32" color="#2b2d42" static-body
            score-sensor="mode: box; points: 3; width: 0.30; height: 0.42; depth: 0.30"></a-box>
@@ -349,17 +358,15 @@
   
 
 
-<!-- TARGET 4: Mid-Range Floating Impact Target (2 pts) -->
+<!-- TARGET 4: Mid-Range Floating Impact Target (Left - 2 pts) -->
 
-  <!-- Outer Backing Rim -->
   <a-cylinder rotation="90 0 0" radius="0.32" height="0.03" color="#ffffff" static-body></a-cylinder>
-  <!-- Hit Sensor Face -->
   <a-cylinder position="0 0 0.015" rotation="90 0 0" radius="0.25" height="0.02" color="#ffbe0b" static-body
               score-sensor="mode: hit; points: 2; hitRadius: 0.32"></a-cylinder>
   <a-text value="2 PTS" position="0 0.42 0" align="center" width="2.0" color="#ffffff"></a-text>
 
 
-<!-- TARGET 5: High Right Impact Target (4 pts) -->
+<!-- TARGET 5: High Right Impact Target (Right - 4 pts) -->
 
   <a-cylinder rotation="90 0 0" radius="0.26" height="0.03" color="#ffffff" static-body></a-cylinder>
   <a-cylinder position="0 0 0.015" rotation="90 0 0" radius="0.20" height="0.02" color="#fb5607" static-body
@@ -367,12 +374,14 @@
   <a-text value="4 PTS" position="0 0.36 0" align="center" width="2.0" color="#ffffff"></a-text>
 
 
-<!-- TARGET 6: Far High Bullseye (5 pts - Hardest) -->
+<!-- TARGET 6: Far High Bullseye (Offset Left-Center - 5 pts) -->
 
   <a-cylinder rotation="90 0 0" radius="0.22" height="0.03" color="#ffffff" static-body></a-cylinder>
   <a-cylinder position="0 0 0.015" rotation="90 0 0" radius="0.16" height="0.02" color="#ff006e" static-body
               score-sensor="mode: hit; points: 5; hitRadius: 0.23"></a-cylinder>
   <a-text value="5 PTS" position="0 0.32 0" align="center" width="2.2" color="#fee440"></a-text>
+
+
       </a-entity>
     </a-scene>
   </body>
