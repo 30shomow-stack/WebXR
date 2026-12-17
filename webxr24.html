@@ -338,35 +338,38 @@
   <a-text value="1 PT" position="0 0.55 0" rotation="0 30 0" align="center" width="2" color="#4cc9f0"></a-text>
 
 
-<!-- TARGET 2: Elevated Medium Wall Target (Mid-Left - 2 PTS) -->
 
-  <a-box position="0 0 -0.02" width="0.68" height="0.68" depth="0.03" color="#f72585" static-body></a-box>
-  <a-box position="0 0 0.01" width="0.58" height="0.58" depth="0.04" color="#2b2d42" static-body score-sensor="points: 2; width: 0.65; height: 0.65; depth: 0.35; centerY: true;"></a-box>
-  <a-text value="2 PTS" position="0 0.45 0" align="center" width="2.2" color="#f72585"></a-text>
+<!-- target 2: small elevated ring - 5 points -->
+<a-torus position="-1.5 1.5 -2.5" radius="0.25" radius-tubular="0.035" color="#06d6a0"
+         score-sensor="points: 5; width: 0.3; height: 0.3; depth: 0.3"></a-torus>
 
+<!-- target 3: large bin - 2 points -->
+<a-entity position="1.5 0 -2.5">
+  <a-box position="0 0.02 0" width="0.7" height="0.04" depth="0.7" color="#4361ee"
+         static-body score-sensor="points: 2; width: 0.7; height: 0.3; depth: 0.7"></a-box>
+  <a-box position="-0.34 0.2 0" width="0.02" height="0.35" depth="0.7" color="#4361ee" static-body></a-box>
+  <a-box position="0.34 0.2 0" width="0.02" height="0.35" depth="0.7" color="#4361ee" static-body></a-box>
+  <a-box position="0 0.2 -0.34" width="0.7" height="0.35" depth="0.02" color="#4361ee" static-body></a-box>
+  <a-box position="0 0.2 0.34" width="0.7" height="0.35" depth="0.02" color="#4361ee" static-body></a-box>
+</a-entity>
 
-<!-- TARGET 3: Elevated Smaller Wall Target (Mid-Right - 3 PTS) -->
+<!-- target 4: floating target - 10 points -->
+<a-sphere position="0 2 -3" radius="0.16" color="#ffbe0b"
+          score-sensor="points: 10; width: 0.32; height: 0.32; depth: 0.32"></a-sphere>
 
-  <a-box position="0 0 -0.02" width="0.52" height="0.52" depth="0.03" color="#ff9f1c" static-body></a-box>
-  <a-box position="0 0 0.01" width="0.44" height="0.44" depth="0.04" color="#2b2d42" static-body score-sensor="points: 3; width: 0.50; height: 0.50; depth: 0.35; centerY: true;"></a-box>
-  <a-text value="3 PTS" position="0 0.38 0" align="center" width="2.2" color="#ff9f1c"></a-text>
+<!-- target 5: small target - 7 points -->
+<a-box position="-2 0.8 -3.5" width="0.2" height="0.2" depth="0.2" color="#f72585"
+        score-sensor="points: 7; width: 0.25; height: 0.25; depth: 0.25"></a-box>
 
+<!-- target 6: distant target - 15 points -->
+<a-sphere position="2 1.7 -4.5" radius="0.12" color="#7209b7"
+          score-sensor="points: 15; width: 0.24; height: 0.24; depth: 0.24"></a-sphere>
 
-<!-- TARGET 4: Small Far Bin (Far Right - 4 PTS) -->
+<!-- additional throwable -->
+<a-sphere position="0.4 0.85 -0.42" radius="0.055" color="#06d6a0"
+          throwable="power: 1.8; upwardAssist: 0.5; spinFactor: 4.5;"
+          dynamic-body="shape: sphere; mass: 0.3;"></a-sphere>
 
-  <a-box position="0 0.02 0" width="0.32" height="0.04" depth="0.32" color="#2b2d42" static-body score-sensor="points: 4; width: 0.28; height: 0.42; depth: 0.28;"></a-box>
-  <a-box position="-0.15 0.22 0" width="0.02" height="0.44" depth="0.32" color="#7209b7" static-body></a-box>
-  <a-box position="0.15 0.22 0" width="0.02" height="0.44" depth="0.32" color="#7209b7" static-body></a-box>
-  <a-box position="0 0.22 -0.15" width="0.32" height="0.44" depth="0.02" color="#560bad" static-body></a-box>
-  <a-box position="0 0.22 0.15" width="0.32" height="0.44" depth="0.02" color="#560bad" static-body></a-box>
-  <a-text value="4 PTS" position="0 0.60 0" rotation="0 -30 0" align="center" width="2.2" color="#b5179e"></a-text>
-
-
-<!-- TARGET 5: High Far Bullseye Target (Far Upper-Left - 5 PTS) -->
-
-  <a-box position="0 0 -0.02" width="0.42" height="0.42" depth="0.03" color="#fee440" static-body></a-box>
-  <a-box position="0 0 0.01" width="0.34" height="0.34" depth="0.04" color="#2b2d42" static-body score-sensor="points: 5; width: 0.42; height: 0.42; depth: 0.40; centerY: true;"></a-box>
-  <a-text value="5 PTS" position="0 0.32 0" align="center" width="2.5" color="#fee440"></a-text>
       </a-entity>
     </a-scene>
   </body>
